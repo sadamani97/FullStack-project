@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Use an official Node.js runtime as a parent image
 FROM node:20 AS build
 
@@ -11,10 +12,21 @@ COPY package*.json ./
 RUN npm install
 
 # Copy the rest of the application code to the working directory
+=======
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+>>>>>>> 9abbd3ec72dc85229f5400e7d25b2c8cb152827f
 COPY . .
 
 RUN npm run build
 
+<<<<<<< HEAD
 #server the app with nginx
 FROM nginx:alpine
 
@@ -29,3 +41,14 @@ EXPOSE 80
 
 
 CMD ["nginx", "-g", "daemon off;"]
+=======
+FROM nginx:alpine
+
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+COPY --from=builder /app/dist /usr/share/nginx/html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
+>>>>>>> 9abbd3ec72dc85229f5400e7d25b2c8cb152827f
