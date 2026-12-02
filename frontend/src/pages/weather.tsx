@@ -21,6 +21,7 @@ const Weather: FC = () => {
   const [countries, setCountries] = useState<WeatherData[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
+  const [liveScene, setLiveScene] = useState<string>("");
 
 
   useEffect(() => {
@@ -112,10 +113,27 @@ const Weather: FC = () => {
     c.name.toLowerCase().includes(search.toLowerCase())
   );
 
+  const activeCondition =
+    liveScene || filteredCountries[0]?.condition || countries[0]?.condition || "Clear";
+
   return (
-    <Layout search={search} setSearch={setSearch}>
+    <Layout search={search} setSearch={setSearch} bgVariant="weather" weatherCondition={activeCondition}>
       <div className="weather-page-container">
-        <h2>🌤️ Weather Details</h2>
+        <div className="weather-header-row">
+          <h2>🌤️ Weather Details</h2>
+          <div className="weather-live-pills">
+            {["Clear", "Clouds", "Rain", "Thunderstorm", "Snow"].map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                className={`weather-pill-btn ${activeCondition.toLowerCase().includes(mode.toLowerCase()) ? "active" : ""}`}
+                onClick={() => setLiveScene(mode)}
+              >
+                {mode}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <div className="weather-input-section">
           <h3>Add Weather for a Country</h3>

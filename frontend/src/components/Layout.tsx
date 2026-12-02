@@ -3,20 +3,31 @@ import { logout } from "../redux/authSlice";
 import { useNavigate } from "react-router-dom";
 import { useState, ReactNode, FC } from "react";
 import { RootState, AppDispatch } from "../redux/store";
-import logo from "../assets/logo.png"
+import logo from "../assets/logo.png";
+import CinematicBackground, { BackgroundVariant } from "./CinematicBackground.tsx";
+import { useTheme } from "../context/ThemeContext.tsx";
 
 interface LayoutProps {
   children: ReactNode;
   search: string;
   setSearch: (search: string) => void;
+  bgVariant?: BackgroundVariant;
+  weatherCondition?: string;
 }
 
-const Layout: FC<LayoutProps> = ({ children, search, setSearch }) => {
+const Layout: FC<LayoutProps> = ({
+  children,
+  search,
+  setSearch,
+  bgVariant = "cinematic",
+  weatherCondition,
+}) => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
   const [showMenu, setShowMenu] = useState(false);
 
   const { profilePic } = useSelector((state: RootState) => state.auth);
+  const { theme, toggleTheme } = useTheme();
 
   const handleLogout = () => {
     dispatch(logout());
@@ -25,7 +36,9 @@ const Layout: FC<LayoutProps> = ({ children, search, setSearch }) => {
   };
 
   return (
-    <div className="layout">
+    <div className="layout-shell">
+      <CinematicBackground variant={bgVariant} weatherCondition={weatherCondition} />
+      <div className="layout">
       {/* SIDEBAR */}
       <aside className="sidebar">
         <h2>🌍 WeatherApp</h2>
@@ -56,6 +69,14 @@ const Layout: FC<LayoutProps> = ({ children, search, setSearch }) => {
           </div>
 
           <div className="nav-right">
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
+              title={`Switch to ${theme === "light" ? "Dark" : "Light"} theme`}
+            >
+              {theme === "light" ? "🌙 Dark" : "☀️ Light"}
+            </button>
             <div className="profile-container">
               <img
                 src={profilePic || "https://i.pravatar.cc/150"}
@@ -74,6 +95,7 @@ const Layout: FC<LayoutProps> = ({ children, search, setSearch }) => {
         </nav>
 
         <div className="page-content">{children}</div>
+      </div>
       </div>
     </div>
   );

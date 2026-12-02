@@ -158,7 +158,7 @@ const Dashboard = () => {
   };
 
   return (
-    <Layout search={search} setSearch={setSearch}>
+    <Layout search={search} setSearch={setSearch} bgVariant="worldmap">
       <div className="ds-container">
         <div className="dashboard-header">
           <h2>Countries</h2>

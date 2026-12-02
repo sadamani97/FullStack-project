@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-{"version":3,"file":"db.d.ts","sourceRoot":"","sources":["../../config/db.ts"],"names":[],"mappings":"AACA,OAAO,eAAe,CAAC;AACvB,OAAO,EAAE,SAAS,EAAE,MAAM,WAAW,CAAC;AAGtC,QAAA,MAAM,SAAS,WAad,CAAC;AACF,eAAe,SAAS,CAAC"}
-=======
-{"version":3,"file":"db.d.ts","sourceRoot":"","sources":["../../config/db.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,SAAS,EAAE,MAAM,WAAW,CAAC;AAKtC,QAAA,MAAM,SAAS,WAab,CAAC;AAEH,eAAe,SAAS,CAAC"}
->>>>>>> 9abbd3ec72dc85229f5400e7d25b2c8cb152827f
+{"version":3,"file":"db.d.ts","sourceRoot":"","sources":["../../config/db.ts"],"names":[],"mappings":"AACA,OAAO,eAAe,CAAC;AACvB,OAAO,EAAE,SAAS,EAAE,MAAM,WAAW,CAAC;AAEtC,QAAA,MAAM,SAAS,WAgBd,CAAC;AACF,eAAe,SAAS,CAAC"}
