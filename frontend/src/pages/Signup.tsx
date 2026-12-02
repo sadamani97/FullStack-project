@@ -1,6 +1,6 @@
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import API from "../services/api";
+import { signupLocal } from "../services/localStore";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import CinematicBackground from "../components/CinematicBackground.tsx";
@@ -32,15 +32,14 @@ const Signup = () => {
       try {
         setServerError("");
         setSuccessMsg("");
-        const res = await API.post("/api/auth/signup", values);
-        console.log("user Registered", res.data);
+        signupLocal(values.name, values.email, values.password);
         setSuccessMsg("Signup successful! Redirecting to login...");
         setTimeout(() => {
           navigate("/");
-        }, 1500);
+        }, 1200);
       } catch (error: any) {
         console.log(error);
-        const errorMsg = error.response?.data?.message || "Signup failed. Please try again.";
+        const errorMsg = error?.message || "Signup failed. Please try again.";
         setServerError(errorMsg);
       }
     },

@@ -2036,3 +2036,213 @@ button {
 [data-theme="dark"] tr:hover {
   background: rgba(56, 189, 248, 0.1) !important;
 }
+
+
+/* =========================================================
+   UNIFIED ADAPTIVE LIGHT & DARK THEME TOKENS
+   ========================================================= */
+
+:root,
+[data-theme="light"] {
+  --bg-page: #f1f5f9;
+  --bg-auth: radial-gradient(circle at 20% 20%, #e0f2fe 0%, #bae6fd 45%, #e0e7ff 100%);
+  --bg-worldmap: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #ecfeff 100%);
+  --bg-cinematic: linear-gradient(135deg, #f1f5f9 0%, #e0e7ff 55%, #ecfeff 100%);
+  --bg-surface: rgba(255, 255, 255, 0.86);
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-auth-card: rgba(255, 255, 255, 0.82);
+  --bg-weather-card: linear-gradient(145deg, rgba(224, 242, 254, 0.95), rgba(186, 230, 253, 0.92));
+  --bg-input: rgba(255, 255, 255, 0.96);
+  --bg-state-item: rgba(241, 245, 249, 0.95);
+  --border-card: rgba(14, 165, 233, 0.28);
+  --border-input: rgba(148, 163, 184, 0.55);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --accent-link: #0284c7;
+}
+
+[data-theme="dark"] {
+  --bg-page: #020617;
+  --bg-auth: radial-gradient(circle at 20% 20%, #0f172a 0%, #091e3a 45%, #020617 100%);
+  --bg-worldmap: radial-gradient(circle at 25% 20%, #0f172a 0%, #091e3a 55%, #020617 100%);
+  --bg-cinematic: radial-gradient(circle at 20% 25%, #0f172a 0%, #111827 55%, #020617 100%);
+  --bg-surface: rgba(15, 23, 42, 0.86);
+  --bg-card: rgba(15, 23, 42, 0.9);
+  --bg-auth-card: rgba(15, 23, 42, 0.78);
+  --bg-weather-card: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(30, 58, 138, 0.9));
+  --bg-input: rgba(30, 41, 59, 0.92);
+  --bg-state-item: rgba(30, 41, 59, 0.88);
+  --border-card: rgba(56, 189, 248, 0.3);
+  --border-input: rgba(71, 85, 105, 0.65);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-link: #38bdf8;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* Backgrounds */
+.cinematic-bg--auth {
+  background: var(--bg-auth) !important;
+}
+
+.cinematic-bg--worldmap {
+  background: var(--bg-worldmap) !important;
+}
+
+.cinematic-bg--cinematic {
+  background: var(--bg-cinematic) !important;
+}
+
+/* Dark Theme Weather Backgrounds */
+[data-theme="dark"] .cinematic-bg--weather.cinematic-weather--clear {
+  background: linear-gradient(160deg, #020617 0%, #0c4a6e 55%, #1e293b 100%) !important;
+}
+
+[data-theme="dark"] .cinematic-bg--weather.cinematic-weather--clouds {
+  background: linear-gradient(160deg, #020617 0%, #1e293b 55%, #334155 100%) !important;
+}
+
+[data-theme="dark"] .cinematic-bg--weather.cinematic-weather--rain {
+  background: linear-gradient(160deg, #020617 0%, #0f172a 55%, #1e293b 100%) !important;
+}
+
+[data-theme="dark"] .cinematic-bg--weather.cinematic-weather--thunder {
+  background: linear-gradient(160deg, #000000 0%, #0f172a 55%, #1e1b4b 100%) !important;
+}
+
+[data-theme="dark"] .cinematic-bg--weather.cinematic-weather--snow {
+  background: linear-gradient(160deg, #020617 0%, #1e293b 55%, #475569 100%) !important;
+}
+
+/* Auth Cards Adapting to Light & Dark */
+.auth-card-3d {
+  background: var(--bg-auth-card) !important;
+  border: 1px solid var(--border-card) !important;
+}
+
+.auth-card-3d h2,
+.auth-card-3d label {
+  color: var(--text-primary) !important;
+}
+
+.auth-subtitle,
+.auth-footer-3d {
+  color: var(--text-secondary) !important;
+}
+
+.auth-footer-3d a {
+  color: var(--accent-link) !important;
+}
+
+.auth-card-3d input {
+  background: var(--bg-input) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-input) !important;
+}
+
+.auth-card-3d input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.auth-back-btn {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-card) !important;
+}
+
+/* Layout, Sidebar, Navbar */
+.sidebar,
+.navbar {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-card) !important;
+  color: var(--text-primary) !important;
+}
+
+.sidebar h2,
+.sidebar-list p {
+  color: var(--text-primary) !important;
+}
+
+/* Cards & Containers */
+.country-card,
+.profile-card,
+.details-container,
+.weather-input-section,
+.modal {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-card) !important;
+  color: var(--text-primary) !important;
+}
+
+.country-info h3,
+.info-section h2,
+.weather-input-section h3,
+.profile-card h2,
+.modal h3,
+.modal h4 {
+  color: var(--text-primary) !important;
+}
+
+.country-info p,
+.info-section p,
+.weather-input-section p,
+.states-label {
+  color: var(--text-secondary) !important;
+}
+
+/* Weather Card Adapting to Light & Dark */
+.weather-card {
+  background: var(--bg-weather-card) !important;
+  border: 1px solid var(--border-card) !important;
+  color: var(--text-primary) !important;
+}
+
+.weather-card h4,
+.weather-card p,
+.weather-card strong {
+  color: var(--text-primary) !important;
+}
+
+.weather-card .weather-date {
+  color: var(--text-muted) !important;
+}
+
+/* State Items, Inputs, Selects */
+.state-item {
+  background: var(--bg-state-item) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-card);
+}
+
+.nav-center input,
+.ds-container input,
+.ds-container select,
+.weather-upt input,
+.profile-card input,
+.modal input {
+  background: var(--bg-input) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-input) !important;
+}
+
+.nav-center input::placeholder,
+.ds-container input::placeholder,
+.weather-upt input::placeholder,
+.modal input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.ds-container h2,
+.weather-page-container h2,
+.weather-section h3,
+.chart-container h3,
+.states-list h3 {
+  color: var(--text-primary) !important;
+}

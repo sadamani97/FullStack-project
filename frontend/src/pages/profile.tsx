@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, FC } from "react";
-import API from "../services/api";
+import { getProfileLocal, updateProfileLocal } from "../services/localStore";
 import Layout from "../components/Layout.tsx";
 import { useDispatch, useSelector } from "react-redux";
 import { setProfile } from "../redux/authSlice";
@@ -35,8 +35,10 @@ const Profile: FC = () => {
 
   const fetchProfile = async () => {
     try {
-      const res = await API.get("/api/profile");
-      dispatch(setProfile(res.data));
+      const localProfile = getProfileLocal();
+      if (localProfile) {
+        dispatch(setProfile(localProfile));
+      }
     } catch (err) {
       console.log(err);
     }
@@ -83,8 +85,8 @@ const Profile: FC = () => {
         return;
       }
 
-      const res = await API.put("/api/profile/update", form);
-      dispatch(setProfile(res.data));
+      const updated = updateProfileLocal(form);
+      dispatch(setProfile(updated));
       setPreview("");
       setIsEdit(false);
       setSuccess("Profile updated successfully!");

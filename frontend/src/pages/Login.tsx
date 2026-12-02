@@ -3,7 +3,7 @@ import * as Yup from "yup";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { loginSuccess } from "../redux/authSlice";
-import API from "../services/api";
+import { loginLocal } from "../services/localStore";
 import { useState } from "react";
 import { AppDispatch } from "../redux/store";
 import CinematicBackground from "../components/CinematicBackground.tsx";
@@ -31,14 +31,12 @@ const Login = () => {
     onSubmit: async (values) => {
       setServerError("");
       try {
-        const res = await API.post("/api/auth/login", values);
-
-        localStorage.setItem("token", res.data.token);
-        dispatch(loginSuccess(res.data));
+        const resData = loginLocal(values.email, values.password);
+        dispatch(loginSuccess(resData));
         navigate("/dashboard");
       } catch (error: any) {
         console.log(error);
-        const errorMsg = error.response?.data?.message || "Login failed. Please try again.";
+        const errorMsg = error?.message || "Login failed. Please try again.";
         setServerError(errorMsg);
       }
     },
