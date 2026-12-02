@@ -1,3 +1,5 @@
+import "dotenv/config";
+
 import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/auth.routes.js";
@@ -9,6 +11,7 @@ import "./models/weather.model.js";
 import "./models/contry.model.js";
 import "./models/user.model.js";
 
+
 const app = express();
 
 app.use(express.json({ limit: "10mb" }));
@@ -16,7 +19,7 @@ app.use(express.urlencoded({ limit: "10mb", extended: true }));
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "*",
     credentials: true,
   })
 );
@@ -26,7 +29,7 @@ app.use("/api/profile", profileRoutes);
 app.use("/api/countries", countryRoutes);
 app.use("/api/weather", weatherRoutes);
 
-const PORT = 5000;
+const PORT = Number(process.env.PORT) || 5000;
 
 console.log("Registering auth routes...");
 
